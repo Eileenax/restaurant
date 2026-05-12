@@ -56,6 +56,7 @@ function entregarPostre() {
 // gracias a async/await, el código se lee de manera secuencial, como si fuera sincrónico
 // aunque en realidad cada paso es una operación asíncrona que puede tardar un tiempo en completarse
 async function completarPedido() {
+  btnPedido.disabled = true;
   // esta función se ejecuta cuando hacemos clic en el botón
   statusContainer.innerHTML = ""; // limpiamos lo que haya en pantalla antes de empezar
 
@@ -78,7 +79,8 @@ async function completarPedido() {
   } catch (error) {
     agregarEstado(`AVISO: ${error}`); // si hubo un error en cualquier paso del proceso, lo atrapamos aquí y mostramos el mensaje de error
   }
-}
-
-btnPedido.onclick = completarPedido; // asignamos la función completarPedido al evento de clic del botón,
+btnPedido.disabled = false;
+// asignamos la función completarPedido al evento de clic del botón,
 //*                                     para que se ejecute cada vez que el usuario haga clic en Realizar Pedido
+}
+btnPedido.onclick = completarPedido;

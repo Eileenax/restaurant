@@ -78,3 +78,9 @@ footer {
 footer p {
   font-size: 17px;
 }
+button:disabled {
+    background-color: #444; /* Color gris */
+    cursor: not-allowed; /* Cambia el puntero del mouse a un signo de prohibido */
+    box-shadow: none;
+    transform: none;
+}
